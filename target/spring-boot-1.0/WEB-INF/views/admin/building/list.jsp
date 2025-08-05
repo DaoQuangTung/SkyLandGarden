@@ -1,6 +1,7 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@include file="/common/taglib.jsp" %>
+<c:url var="buildingListURL" value="/admin/building-list"/>
 <html>
 <head>
   <title>Danh sách tòa nhà</title>
@@ -36,17 +37,18 @@
               </div>
             </div>
             <div class="widget-body" style="font-family: 'Times New Roman', Times, serif;">
-              <div class="widget-main" id="listform">
+              <div class="widget-main">
+                <form:form id="listForm" action="${buildingListURL}" method="GET">
                 <div class="row">
                   <div class="form-group">
                     <div class="col-xs-12">
                       <div class="col-xs-6">
                         <label class="name">Tên tòa nhà</label>
-                        <input type="text" class="form-control" name="name" id="name">
+                        <input type="text" class="form-control" name="name" id="name" value="">
                       </div>
                       <div class="col-xs-6">
                         <label class="name">Diện tích sàn</label>
-                        <input type="number" class="form-control">
+                        <input type="number" class="form-control" name="floorArea" value="">
                       </div>
                     </div>
                   </div>
@@ -56,19 +58,19 @@
                         <label class="name">Quận</label>
                         <select class="form-control">
                           <option value="">---Chọn Quận---</option>
-                          <option value="">Quận 1</option>
-                          <option value="">Quận 2</option>
-                          <option value="">Quận 3</option>
-                          <option value="">Quận 10</option>
+                          <option value="Quan_1">Quận 1</option>
+                          <option value="Quan_2">Quận 2</option>
+                          <option value="Quan_3">Quận 3</option>
+                          <option value="Quan_10">Quận 10</option>
                         </select>
                       </div>
                       <div class="col-xs-5">
                         <label class="name">Phường</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="ward" value="">
                       </div>
                       <div class="col-xs-5">
                         <label class="name">Đường</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="stree" value="">
                       </div>
                     </div>
                   </div>
@@ -76,15 +78,15 @@
                     <div class="col-xs-12">
                       <div class="col-xs-4">
                         <label class="name">Số tầng hầm</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="numberOfBasement" value="">
                       </div>
                       <div class="col-xs-4">
                         <label class="name">Hướng</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="direction" value="">
                       </div>
                       <div class="col-xs-4">
                         <label class="name">Hạng</label>
-                        <input type="number" class="form-control">
+                        <input type="number" class="form-control" name="level" value="">
                       </div>
                     </div>
                   </div>
@@ -92,19 +94,19 @@
                     <div class="col-xs-12">
                       <div class="col-xs-3">
                         <label class="name">Diện tích từ</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="areaFrom" value="">
                       </div>
                       <div class="col-xs-3">
                         <label class="name">Diện tích đến</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="areaTo" value="">
                       </div>
                       <div class="col-xs-3">
                         <label class="name">Giá thuê từ</label>
-                        <input type="number" class="form-control">
+                        <input type="number" class="form-control" name="rentPriceFrom" value="">
                       </div>
                       <div class="col-xs-3">
                         <label class="name">Giá thuê đến</label>
-                        <input type="number" class="form-control">
+                        <input type="number" class="form-control" name="rentPriceTo" value="">
                       </div>
                     </div>
                   </div>
@@ -112,18 +114,18 @@
                     <div class="col-xs-12">
                       <div class="col-xs-5">
                         <label class="name">Tên quản lý</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="managerName" value="">
                       </div>
                       <div class="col-xs-5">
                         <label class="name">Số điện thoại quản lý</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="managerPhoneNumber" value="">
                       </div>
                       <div class="col-xs-2">
                         <label class="name">Nhân viên </label>
                         <select class="form-control">
                           <option value="">---Chọn nhân viên---</option>
-                          <option value="">Nguyễn Văn Mạnh</option>
-                          <option value="">Nguyễn Xuân Nam</option>
+                          <option value="2">Nguyễn Văn Mạnh</option>
+                          <option value="3">Nguyễn Xuân Nam</option>
                         </select>
                       </div>
                     </div>
@@ -132,13 +134,13 @@
                     <div class="col-xs-12">
                       <div class="col-xs-6">
                         <label class="checkbox-inline">
-                          <input type="checkbox">Nội thất
+                          <input type="checkbox" name="typeCode" value="noi-that">Nội thất
                         </label>
                         <label class="checkbox-inline">
-                          <input type="checkbox">Nguyên căn
+                          <input type="checkbox" name="typeCode" value="nguyen-can">Nguyên căn
                         </label>
                         <label class="checkbox-inline">
-                          <input type="checkbox">Tầng trệt
+                          <input type="checkbox" name="typeCode" value="tang-tret">Tầng trệt
                         </label>
                       </div>
                     </div>
@@ -161,6 +163,7 @@
                     </div>
                   </div>
                 </div>
+                </form:form>
               </div>
             </div>
           </div>
@@ -363,7 +366,10 @@
     console.log('OK');
   });
 
-
+  $('#btnSearchBuilding').click(function (e){
+    e.preventDefault();
+    $('#listForm').submit();
+  })
 </script>
 </body>
 </html>
